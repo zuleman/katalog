@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Sayagi Banko</title>
+</head>
+<body>
+<h1>Sayagi Banko</h1>
+<div id="product-list">
+	Loading...
+</div>
+
+
+<script>
+
+const API_URL =
+'https://script.google.com/macros/s/AKfycbyWPfYKr6N_2NTbJBdqTmP4a_ZMrqiOdp84AMMPtYJ_speEBnoCvCcNEHhqQAIqOI8w/exec?action=json';
+
+let categories = [];
+let products = [];
+
+async function loadData() {
+
+  const response =
+      await fetch(API_URL);
+
+  const data =
+      await response.json();
+
+  categories = data.categories;
+  products = data.products;
+
+  renderProducts(products);
+
+  console.log(
+    data
+  );
+
+}
+
+function renderProducts(items){
+
+  const container = document.querySelector('#product-list');
+
+  container.innerHTML = '';
+
+  items.forEach(product => {
+
+    const image =
+      product.image ||
+      'https://placehold.co/300x400';
+
+    container.innerHTML += `
+	    <p>${product.name} | Rp ${product.price.toLocaleString('id-ID')} </p>
+    `;
+  });
+}
+
+loadData();
+</script>
+</body>
+</html>
